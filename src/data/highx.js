@@ -115,5 +115,5 @@ export const highx = {
       body: 'A grid layout that mirrors physical lookbooks, letting products stand as art pieces.',
     },
   ],
-  next: { href: '/tiivra', name: 'Tiivra - Performance Riding Gear' },
+  next: { href: '/acquistare', name: 'Acquistare – Industrial Procurement' },
 }

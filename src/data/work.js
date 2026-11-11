@@ -35,4 +35,13 @@ export const workItems = [
     title:
       "Bold, minimalist storefront for a new generation of streetwear enthusiasts.",
   },
+  {
+    slug: "acquistare",
+    href: "/acquistare",
+    image: "/images/case-study-banner-acquistare.png",
+    imageAlt: "Acquistare homepage on a laptop against a light background",
+    tags: ["B2B", "PROCUREMENT", "UX", "FRONT-END"],
+    title:
+      "B2B website for a UK-based global procurement and supply chain company.",
+  },
 ]
