@@ -2525,7 +2525,7 @@ button {
   align-items: center;
   gap: 32px;
   padding: 20px;
-  border: 1px solid var(--stroke);
+  border: 1px solid #a1683a;
   border-radius: var(--radius);
   background: var(--surface);
 }

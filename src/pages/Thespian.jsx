@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import FadeImage from '../components/FadeImage.jsx'
 import HeroStagger from '../components/HeroStagger.jsx'
 import Marquee from '../components/Marquee.jsx'
@@ -113,6 +114,14 @@ export default function Thespian() {
           </div>
         </Reveal>
       </section>
+      <nav className="cs-next">
+        <div className="wrap">
+          <Link to="/hocusfocus" className="next-link">
+            <span>Next Project</span>
+            <strong>HocusFocus →</strong>
+          </Link>
+        </div>
+      </nav>
     </article>
   )
 }
