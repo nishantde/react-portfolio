@@ -25,9 +25,8 @@ export default function Home() {
           </p>
           <h1>
             <span className="hero-line">Hi, I'm Nishant.</span>
-            <span className="hero-line">
-              I design digital experiences that{" "}
-              <span className="hero-break">convert browsers into buyers.</span>
+            <span className="hero-line" style={{maxWidth: "80%"}}>
+              I design digital experiences that convert browsers into buyers.
             </span>
           </h1>
           <p>

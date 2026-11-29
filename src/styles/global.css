@@ -2318,6 +2318,12 @@ button {
   color: var(--muted);
 }
 
+.hf-build-title {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
 .hf-num {
   margin: 0;
   font-size: 14px;
@@ -2440,8 +2446,9 @@ button {
 }
 
 .hf-front-intro {
-  padding-bottom: 8px;
+  padding-bottom: 64px;
   border-bottom: 1px solid var(--stroke);
+  align-items: start;
 }
 
 .hf-holds-title {
@@ -2546,6 +2553,11 @@ button {
   border-radius: var(--radius);
 }
 
+.hf-build .hf-num,
+.hf-card .hf-num {
+  color: var(--primary);
+}
+
 @media (min-width: 768px) {
   .hf-meta,
   .hf-cards-3,
@@ -2591,8 +2603,8 @@ button {
   }
 
   .hf-build li {
-    grid-template-columns: 4rem 1fr 1.4fr;
-    gap: 48px;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
     align-items: start;
   }
 

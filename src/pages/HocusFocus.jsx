@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { hocusfocus } from '../data/hocusfocus'
+import Marquee from '../components/Marquee.jsx'
 import Reveal from '../components/Reveal.jsx'
 import FadeImage from '../components/FadeImage.jsx'
 import HeroStagger from '../components/HeroStagger.jsx'
@@ -14,24 +15,16 @@ export default function HocusFocus() {
 
   return (
     <article>
-      <header className="wrap cs-hero">
+      <header className="wrap thespian-hero">
         <HeroStagger>
-          <SectionLabel>{study.eyebrow}</SectionLabel>
+          <p className="eyebrow">{study.eyebrow}</p>
           <h1 className="cs-title">{study.title}</h1>
-          <p className="cs-lede">{study.lede}</p>
-          <dl className="cs-meta hf-meta">
-            {study.meta.map((item) => (
-              <div key={item.label}>
-                <dt>{item.label}</dt>
-                <dd>{item.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="cs-lede thespian-cs-lede">{study.lede}</p>
         </HeroStagger>
-        <FadeImage className="cs-banner hf-shot" src={study.banner.src} alt={study.banner.alt} />
       </header>
+      <Marquee items={study.marquee} />
 
-      <section className="cs-band surface">
+      <section className="section">
         <Reveal>
           <div className="wrap">
             <SectionLabel>Overview</SectionLabel>
@@ -43,12 +36,12 @@ export default function HocusFocus() {
                 ))}
               </div>
             </div>
-            <Shot src={study.overviewImage.src} alt={study.overviewImage.alt} />
+            <Shot src={study.banner.src} alt={study.banner.alt} />
           </div>
         </Reveal>
       </section>
 
-      <section className="cs-band dark">
+      <section className="section-tight">
         <Reveal>
           <div className="wrap">
             <SectionLabel>The Challenge</SectionLabel>
@@ -65,7 +58,7 @@ export default function HocusFocus() {
         </Reveal>
       </section>
 
-      <section className="cs-band surface">
+      <section className="section-tight">
         <Reveal>
           <div className="wrap">
             <SectionLabel>Research & Discovery</SectionLabel>
@@ -84,7 +77,7 @@ export default function HocusFocus() {
         </Reveal>
       </section>
 
-      <section className="cs-band dark">
+      <section className="section-tight">
         <Reveal>
           <div className="wrap">
             <SectionLabel>UX Strategy</SectionLabel>
@@ -116,7 +109,7 @@ export default function HocusFocus() {
         </Reveal>
       </section>
 
-      <section className="cs-band surface">
+      <section className="section-tight">
         <Reveal>
           <div className="wrap">
             <SectionLabel>Visual Direction</SectionLabel>
@@ -126,9 +119,7 @@ export default function HocusFocus() {
                 <p className="hf-type-name">Outfit</p>
                 <p className="hf-type-secondary">Inter</p>
                 <p>
-                  Outfit for headings and the name. Inter for the interface.
-                  Both free, both quiet. This case study itself stays in Plus
-                  Jakarta Sans, with the rest of the portfolio.
+                  Outfit is used for headings and the HocusFocus wordmark, while Inter is used throughout the interface. Both are freely available typefaces, selected to keep the visual language clear and understated.
                 </p>
               </article>
               <article className="hf-card is-invert">
@@ -145,7 +136,7 @@ export default function HocusFocus() {
               </article>
               <article className="hf-card is-invert">
                 <p className="eyebrow">Marks</p>
-                <p className="hf-type-secondary">Hocus Focus</p>
+                <p className="hf-type-secondary">HocusFocus</p>
                 <p>{study.marks}</p>
               </article>
             </div>
@@ -154,7 +145,7 @@ export default function HocusFocus() {
         </Reveal>
       </section>
 
-      <section className="cs-band dark">
+      <section className="section-tight">
         <Reveal>
           <div className="wrap">
             <SectionLabel>The Experience</SectionLabel>
@@ -176,7 +167,7 @@ export default function HocusFocus() {
         </Reveal>
       </section>
 
-      <section className="cs-band surface">
+      <section className="section-tight">
         <Reveal>
           <div className="wrap">
             <SectionLabel>Front-end</SectionLabel>
@@ -186,9 +177,11 @@ export default function HocusFocus() {
             </div>
             <ol className="hf-build">
               {study.build.map((item) => (
-                <li key={item.n}>
-                  <p className="hf-num">{item.n}</p>
-                  <h3>{item.title}</h3>
+                <li key={item.title}>
+                  <div className="hf-build-title">
+                      <p className="hf-num">{item.n}</p>
+                      <h3>{item.title}</h3>
+                  </div>
                   <p>{item.body}</p>
                 </li>
               ))}
