@@ -9,6 +9,7 @@ import Tvarra from './pages/case-studies/Tvarra.jsx'
 import HighX from './pages/case-studies/HighX.jsx'
 import Acquistare from './pages/case-studies/Acquistare.jsx'
 import Thespian from './pages/Thespian.jsx'
+import HocusFocus from './pages/HocusFocus.jsx'
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
           <Route path="/acquistare" element={<Acquistare />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/hocusfocus" element={<HocusFocus />} />
           <Route path="/thespian" element={<Thespian />} />
         </Route>
       </Routes>

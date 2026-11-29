@@ -8,6 +8,7 @@ import Reveal from '../components/Reveal.jsx'
 import HeroStagger from '../components/HeroStagger.jsx'
 import FadeImage from '../components/FadeImage.jsx'
 import { thespian } from '../data/thespian'
+import { hocusfocus } from '../data/hocusfocus'
 
 export default function Home() {
   return (
@@ -52,6 +53,20 @@ export default function Home() {
       <section className="section-tight wrap">
         <Reveal>
           <SectionLabel>Personal</SectionLabel>
+          <Link to="/hocusfocus" className="hf-home-card">
+            <div>
+              <FadeImage
+                src={hocusfocus.banner.src}
+                alt={hocusfocus.banner.alt}
+              />
+            </div>
+            <div>
+              <p className="eyebrow">Personal · Product</p>
+              <h3>HocusFocus</h3>
+              <p className="thespian-home-copy">{hocusfocus.lede}</p>
+              <p className="text-link thespian-home-link">Read the project →</p>
+            </div>
+          </Link>
           <Link to="/thespian" className="thespian-home-card">
             <div className="thespian-home-media">
               <FadeImage
