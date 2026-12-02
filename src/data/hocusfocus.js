@@ -11,7 +11,7 @@ export const hocusfocus = {
     'Personal product',
     ],
   banner: {
-    src: '/images/hocusfocus/banner.png',
+    src: '/images/hocusfocus/banner.jpg',
     alt: 'MEDIA · BANNER. Today on a laptop. Parchment page, the wordmark in the sidebar, one or two coloured blocks on the timeline. No extra chrome.',
   },
   meta: [
@@ -25,10 +25,6 @@ export const hocusfocus = {
     'Many planning tools are built around either simple lists or highly configurable workspaces. Lists can make it difficult to understand how tasks fit into the time available, while larger workspaces can take considerable effort to set up and maintain.',
     'I wanted to explore a middle ground: a focused place for tasks, a calendar, time blocks, habits, and projects, all brought together in an interface that feels straightforward to open and use.',
   ],
-  overviewImage: {
-    src: '/images/hocusfocus/overview.png',
-    alt: 'MEDIA · OVERVIEW. Three frames: Today on desktop, the same day on a phone, and the landing line “Give your day some Hocus Focus.”',
-  },
   challenges: [
     { n: '01', title: 'Too much setup', body: "Boards and databases can be useful for collaborative work, but they can feel unnecessarily involved for managing one person's day. I wanted the act of planning to feel lighter than the work itself." },
     { n: '02', title: 'The day can be difficult to visualise', body: 'A task list does not always show when two activities compete for the same time. For time-blocking to be useful, overlaps need to be easy to spot before a schedule is saved.' },
@@ -42,8 +38,9 @@ export const hocusfocus = {
   ],
   leftOut: 'For the initial scope, I left out collaboration, saved searches, and a highest-streak number. Features such as task sharing or approval flows would have moved the product closer to a team workspace, which was outside the intended focus of this version.',
   researchImage: {
-    src: '/images/hocusfocus/research.png',
+    src: '/images/hocusfocus/research.mp4',
     alt: 'MEDIA · RESEARCH. Three short columns: a list app, a workspace app, HocusFocus. Notes, not a feature matrix.',
+    caption: 'Login flow and an overview of the primary pages',
   },
   nav: ['Today', 'Calendar', 'Projects', 'Timer'],
   utility: ['Search', 'Account'],
@@ -53,8 +50,9 @@ export const hocusfocus = {
     { title: 'Projects and Timer', body: "Projects give related tasks a shared place. Each project has an icon, while task colours remain associated with the tasks themselves. Tasks without a project are grouped under 'Unassigned.' The timer is intentionally straightforward: a clock for keeping track of time, without additional layers of functionality." },
   ],
   overlapImage: {
-    src: '/images/hocusfocus/overlap.png',
+    src: '/images/hocusfocus/overlap.mp4',
     alt: 'MEDIA · OVERLAP. A short loop: a second block in the same hour, the form naming the conflict, the later block offset so both stay visible.',
+    caption: 'Creating a task that overlaps with an existing task retains both',
   },
   swatches: [
     { name: 'Parchment', hex: '#F5F0EC' },
@@ -68,11 +66,12 @@ export const hocusfocus = {
   ],
   marks: 'Circular check marks are used to keep completion states distinct from the cards around them. Completed tasks use a strikethrough, while pinned items have a filled pin indicator. The interface uses restrained corner radii and consistent visual cues to keep the overall experience calm.',
   logoImage: {
-    src: '/images/hocusfocus/logo.png',
+    src: '/images/hocusfocus/logo.mp4',
     alt: 'MEDIA · LOGO. The wordmark on parchment and on the dark background. Hocus, the teal target, Focus. A still from the landing film can sit beside it.',
+    caption: 'Hocusfocus wordmark on parchment, combined with the teal target; both use earthy colour tones',
   },
   todayImage: {
-    src: '/images/hocusfocus/today.png',
+    src: '/images/hocusfocus/today.jpg',
     alt: 'MEDIA · TODAY, DESKTOP. Full Today screen. Sidebar with pins, timeline with two coloured blocks, habits underneath. One fire, one quiet total.',
   },
   experience: [
@@ -82,10 +81,10 @@ export const hocusfocus = {
     { title: 'Account', body: 'The account view includes a name, a locked email address, and a password field. The initials shown in the sidebar are generated from the account name, and signing out requires confirmation.' },
   ],
   shots: [
-    { src: '/images/hocusfocus/phone.png', alt: 'MEDIA · PHONE. Header with the mark and title. Bottom bar with the four sections in one row.' },
-    { src: '/images/hocusfocus/projects.png', alt: 'MEDIA · PROJECTS. An open project. Pending and Complete. Unassigned under the line.' },
-    { src: '/images/hocusfocus/search.png', alt: 'MEDIA · SEARCH. The header field with the key hint, and the popup with the matched letters marked.' },
-    { src: '/images/hocusfocus/calendar.png', alt: 'MEDIA · CALENDAR. The same day from further away: day, week, and month.' },
+    { src: '/images/hocusfocus/phone.mp4', alt: 'MEDIA · PHONE. Header with the mark and title. Bottom bar with the four sections in one row.', caption: 'An option to toggle dark mode for a more relaxed view, while still retaining the signature colours' },
+    { src: '/images/hocusfocus/projects.mp4', alt: 'MEDIA · PROJECTS. An open project. Pending and Complete. Unassigned under the line.', caption: 'New projects can be made, and tasks can either be assigned to these projects or can stay unassigned' },
+    { src: '/images/hocusfocus/search.mp4', alt: 'MEDIA · SEARCH. The header field with the key hint, and the popup with the matched letters marked.', caption: 'Searching makes it easy to find older entries that might be buried under a larger list of projects and tasks' },
+    { src: '/images/hocusfocus/calendar.mp4', alt: 'MEDIA · CALENDAR. The same day from further away: day, week, and month.', caption: 'Calendar view helps provide a glance at the current day, week, or month' },
   ],
   frontTitle: 'Keeping the implementation close to the experience',
   frontBody: 'The interface was designed to stay focused, but that did not mean leaving important everyday scenarios unresolved. The implementation needed to account for overlapping time blocks, habits completed after their scheduled day, data shared across devices, and preferences that remain in place after a refresh.',
@@ -104,7 +103,7 @@ export const hocusfocus = {
   ],
   stack: ['React', 'JSX', 'React Router', 'Tailwind', 'Zustand', 'Supabase', 'Netlify'],
   behavingImage: {
-    src: '/images/hocusfocus/behaving.png',
+    src: '/images/hocusfocus/behaving.mp4',
     alt: 'MEDIA · THE DAY, BEHAVING. A short loop: an empty four-hour window, a later task opening it up, and the same window closing again when that task is removed.',
   },
   learnings: [

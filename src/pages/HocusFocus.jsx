@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { hocusfocus } from '../data/hocusfocus'
 import Marquee from '../components/Marquee.jsx'
@@ -6,8 +7,41 @@ import FadeImage from '../components/FadeImage.jsx'
 import HeroStagger from '../components/HeroStagger.jsx'
 import SectionLabel from '../components/SectionLabel.jsx'
 
-function Shot({ src, alt }) {
-  return <FadeImage className="cs-figure hf-shot" src={src} alt={alt} />
+function Shot({ src, alt, caption }) {
+  const isVideo = typeof src === 'string' && /\.(mp4|webm)$/i.test(src)
+  const frameRef = useRef(null)
+  const videoRef = useRef(null)
+
+  useEffect(() => {
+    if (!isVideo) return
+    const frame = frameRef.current
+    const video = videoRef.current
+    if (!frame || !video) return
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) {
+        video.pause()
+        return
+      }
+      if (!video.getAttribute('src')) video.src = src
+      if (!reduce) video.play().catch(() => {})
+    }, { rootMargin: '240px 0px' })
+
+    observer.observe(frame)
+    return () => observer.disconnect()
+  }, [isVideo, src])
+
+  if (!isVideo) {
+    return <FadeImage className="cs-figure hf-shot" src={src} alt={alt} />
+  }
+
+  return (
+    <div ref={frameRef} className="hf-media">
+      <video ref={videoRef} muted loop playsInline preload="none" aria-label={alt} />
+      {caption ? <p className="hf-caption">{caption}</p> : null}
+    </div>
+  )
 }
 
 export default function HocusFocus() {
@@ -72,7 +106,7 @@ export default function HocusFocus() {
               ))}
             </div>
             <p className="hf-note">{study.leftOut}</p>
-            <Shot src={study.researchImage.src} alt={study.researchImage.alt} />
+            <Shot src={study.researchImage.src} alt={study.researchImage.alt} caption={study.researchImage.caption} />
           </div>
         </Reveal>
       </section>
@@ -104,7 +138,7 @@ export default function HocusFocus() {
                 </div>
               ))}
             </div>
-            <Shot src={study.overlapImage.src} alt={study.overlapImage.alt} />
+            <Shot src={study.overlapImage.src} alt={study.overlapImage.alt} caption={study.overlapImage.caption} />
           </div>
         </Reveal>
       </section>
@@ -140,7 +174,7 @@ export default function HocusFocus() {
                 <p>{study.marks}</p>
               </article>
             </div>
-            <Shot src={study.logoImage.src} alt={study.logoImage.alt} />
+            <Shot src={study.logoImage.src} alt={study.logoImage.alt} caption={study.logoImage.caption} />
           </div>
         </Reveal>
       </section>
@@ -160,7 +194,7 @@ export default function HocusFocus() {
             </div>
             <div className="hf-shots">
               {study.shots.map((shot) => (
-                <Shot key={shot.src} src={shot.src} alt={shot.alt} />
+                <Shot key={shot.src} src={shot.src} alt={shot.alt} caption={shot.caption} />
               ))}
             </div>
           </div>
@@ -200,7 +234,7 @@ export default function HocusFocus() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <Shot src={study.behavingImage.src} alt={study.behavingImage.alt} />
+            <Shot src={study.behavingImage.src} alt={study.behavingImage.alt} caption={study.behavingImage.caption} />
           </div>
         </Reveal>
       </section>
@@ -217,6 +251,11 @@ export default function HocusFocus() {
                   <p>{item.body}</p>
                 </article>
               ))}
+            </div>
+            <div className="hf-visit">
+              <a className="btn-primary" href="https://hocusfocus.day" target="_blank" rel="noreferrer">
+                Visit HocusFocus
+              </a>
             </div>
           </div>
         </Reveal>

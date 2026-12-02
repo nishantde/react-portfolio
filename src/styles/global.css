@@ -2558,6 +2558,39 @@ button {
   color: var(--primary);
 }
 
+/* HocusFocus page video styling */
+.hf-media {
+  width: 100%;
+  margin: 48px 0 0;
+}
+
+.hf-media video {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.hf-caption {
+  margin: 12px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.hf-visit {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.hf-visit .btn-primary {
+  margin-top: 0;
+}
+
 @media (min-width: 768px) {
   .hf-meta,
   .hf-cards-3,
